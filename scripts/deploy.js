@@ -8,7 +8,10 @@ async function main() {
   // Get the ContractFactory and Signers here.
   const [deployer] = await hre.ethers.getSigners();
   console.log("Deploying contracts with the account:", deployer.address);
-  console.log("Account balance:", (await deployer.getBalance()).toString());
+  console.log(
+    "Account balance:",
+    (await hre.ethers.provider.getBalance(deployer.address)).toString()
+  );
 
   // Deploy ContentLicenseNFT contract
   console.log("Deploying ContentLicenseNFT...");
@@ -16,8 +19,9 @@ async function main() {
     "ContentLicenseNFT"
   );
   const contentLicenseNFT = await ContentLicenseNFT.deploy();
-  await contentLicenseNFT.deployed();
-  console.log("ContentLicenseNFT deployed to:", contentLicenseNFT.address);
+  await contentLicenseNFT.waitForDeployment();
+  const contentLicenseNFTAddress = await contentLicenseNFT.getAddress();
+  console.log("ContentLicenseNFT deployed to:", contentLicenseNFTAddress);
 
   // Deploy LicenseMarketplace contract
   console.log("Deploying LicenseMarketplace...");
@@ -25,10 +29,11 @@ async function main() {
     "LicenseMarketplace"
   );
   const licenseMarketplace = await LicenseMarketplace.deploy(
-    contentLicenseNFT.address
+    contentLicenseNFTAddress
   );
-  await licenseMarketplace.deployed();
-  console.log("LicenseMarketplace deployed to:", licenseMarketplace.address);
+  await licenseMarketplace.waitForDeployment();
+  const licenseMarketplaceAddress = await licenseMarketplace.getAddress();
+  console.log("LicenseMarketplace deployed to:", licenseMarketplaceAddress);
 
   // Save contract addresses and ABIs for frontend
   const contractsDir = path.join(__dirname, "../frontend/src/contracts");
@@ -42,8 +47,8 @@ async function main() {
     path.join(contractsDir, "contract-addresses.json"),
     JSON.stringify(
       {
-        ContentLicenseNFT: contentLicenseNFT.address,
-        LicenseMarketplace: licenseMarketplace.address,
+        ContentLicenseNFT: contentLicenseNFTAddress,
+        LicenseMarketplace: licenseMarketplaceAddress,
       },
       null,
       2

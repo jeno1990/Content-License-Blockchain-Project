@@ -74,7 +74,12 @@ export const isValidAddress = (address: string): boolean => {
   return /^0x[a-fA-F0-9]{40}$/.test(address);
 };
 
-// IPFS hash validation
+// IPFS hash validation (supports both CIDv0 and CIDv1)
 export const isValidIPFSHash = (hash: string): boolean => {
-  return /^Qm[1-9A-HJ-NP-Za-km-z]{44}$/.test(hash);
+  // CIDv0 format (base58, starts with Qm)
+  const cidv0Regex = /^Qm[1-9A-HJ-NP-Za-km-z]{44}$/;
+  // CIDv1 format (base32, starts with bafy for files)
+  const cidv1Regex = /^bafy[a-z2-7]{55}$/;
+
+  return cidv0Regex.test(hash) || cidv1Regex.test(hash);
 };

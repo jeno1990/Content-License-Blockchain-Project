@@ -1,8 +1,28 @@
 import React from "react";
 import { useWallet } from "../hooks/useWallet";
+import { NFTMintingInterface } from "../components/content/NFTMintingInterface";
+import { useNavigate } from "react-router-dom";
 
 const UploadPage: React.FC = () => {
   const { isConnected } = useWallet();
+  const navigate = useNavigate();
+
+  const handleMintSuccess = (result: {
+    tokenId: number;
+    transactionHash: string;
+    ipfsHash: string;
+  }) => {
+    // Show success message and redirect to dashboard
+    alert(
+      `🎉 NFT minted successfully!\n\nToken ID: ${result.tokenId}\nTransaction: ${result.transactionHash}\n\nYou can view your NFT in the dashboard.`
+    );
+    navigate("/dashboard");
+  };
+
+  const handleMintError = (error: string) => {
+    console.error("Minting failed:", error);
+    alert(`❌ Minting failed: ${error}`);
+  };
 
   if (!isConnected) {
     return (
@@ -47,33 +67,10 @@ const UploadPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm p-8">
-        <div className="text-center py-12">
-          <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg
-              className="w-8 h-8 text-blue-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-              />
-            </svg>
-          </div>
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
-            Content Upload Coming Soon
-          </h3>
-          <p className="text-gray-600">
-            The content upload functionality will be implemented in the next
-            tasks. This will include file upload, IPFS integration, and NFT
-            minting.
-          </p>
-        </div>
-      </div>
+      <NFTMintingInterface
+        onMintSuccess={handleMintSuccess}
+        onMintError={handleMintError}
+      />
     </div>
   );
 };

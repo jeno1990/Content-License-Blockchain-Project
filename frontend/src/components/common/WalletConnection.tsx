@@ -64,7 +64,7 @@ const WalletConnection: React.FC = () => {
 
   if (!isConnected) {
     return (
-      <div className="flex flex-col items-end space-y-2">
+      <div className="flex flex-col items-end ">
         <button
           onClick={handleConnect}
           className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors"
@@ -81,7 +81,7 @@ const WalletConnection: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col items-end space-y-2">
+    <div className="flex flex-col items-end">
       {/* Network Warning */}
       {!isCorrectNetwork && (
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-2">
